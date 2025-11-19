@@ -3,7 +3,7 @@ import { PrismaRepository } from '@api/repository/repository.service';
 import { WAMonitoringService } from '@api/services/monitor.service';
 import { Integration } from '@api/types/wa.types';
 import { ConfigService, HttpServer } from '@config/env.config';
-import { EvolutionBot, EvolutionBotSetting, IntegrationSession } from '@prisma/client';
+import { WhatsVirtualiaBot, WhatsVirtualiaBotSetting, IntegrationSession } from '@prisma/client';
 import { sendTelemetry } from '@utils/sendTelemetry';
 import axios from 'axios';
 import { isURL } from 'class-validator';
@@ -11,7 +11,7 @@ import { isURL } from 'class-validator';
 import { BaseChatbotService } from '../../base-chatbot.service';
 import { OpenaiService } from '../../openai/services/openai.service';
 
-export class WhatsVirtualiaBotService extends BaseChatbotService<EvolutionBot, EvolutionBotSetting> {
+export class WhatsVirtualiaBotService extends BaseChatbotService<WhatsVirtualiaBot, WhatsVirtualiaBotSetting> {
   private openaiService: OpenaiService;
 
   constructor(
@@ -37,8 +37,8 @@ export class WhatsVirtualiaBotService extends BaseChatbotService<EvolutionBot, E
   protected async sendMessageToBot(
     instance: any,
     session: IntegrationSession,
-    settings: EvolutionBotSetting,
-    bot: EvolutionBot,
+    settings: WhatsVirtualiaBotSetting,
+    bot: WhatsVirtualiaBot,
     remoteJid: string,
     pushName: string,
     content: string,

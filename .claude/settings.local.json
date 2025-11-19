@@ -6,7 +6,8 @@
       "Bash(set DATABASE_PROVIDER=postgresql)",
       "Bash(npm run db:generate:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nfeat: rebrand Evolution API to WhatsVirtualia API\n\n- Rename project from Evolution API to WhatsVirtualia API\n- Update package.json, README.md, LICENSE, SECURITY.md\n- Update all environment variables and default values\n- Remove Evolution channel provider (keep Baileys and Meta Business API)\n- Rename EvolutionBot to WhatsVirtualiaBot\n- Update Docker configuration (docker-compose.yaml, Dockerfile)\n- Update Prometheus metrics names\n- Update Chatwoot integration branding\n- Update telemetry URL\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
     ],
     "deny": [],
     "ask": []

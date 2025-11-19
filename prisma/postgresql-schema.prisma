@@ -102,8 +102,8 @@ model Instance {
   Dify                    Dify[]
   DifySetting             DifySetting?
   IntegrationSession      IntegrationSession[]
-  EvolutionBot            EvolutionBot[]
-  EvolutionBotSetting     EvolutionBotSetting?
+  WhatsVirtualiaBot            WhatsVirtualiaBot[]
+  WhatsVirtualiaBotSetting     WhatsVirtualiaBotSetting?
   Flowise                 Flowise[]
   FlowiseSetting          FlowiseSetting?
   Pusher                  Pusher?
@@ -559,7 +559,7 @@ model DifySetting {
   instanceId      String    @unique
 }
 
-model EvolutionBot {
+model WhatsVirtualiaBot {
   id                  String                @id @default(cuid())
   enabled             Boolean               @default(true) @db.Boolean
   description         String?               @db.VarChar(255)
@@ -583,10 +583,10 @@ model EvolutionBot {
   updatedAt           DateTime              @updatedAt @db.Timestamp
   Instance            Instance              @relation(fields: [instanceId], references: [id], onDelete: Cascade)
   instanceId          String
-  EvolutionBotSetting EvolutionBotSetting[]
+  WhatsVirtualiaBotSetting WhatsVirtualiaBotSetting[]
 }
 
-model EvolutionBotSetting {
+model WhatsVirtualiaBotSetting {
   id              String        @id @default(cuid())
   expire          Int?          @default(0) @db.Integer
   keywordFinish   String?       @db.VarChar(100)
@@ -601,7 +601,7 @@ model EvolutionBotSetting {
   timePerChar     Int?          @default(50) @db.Integer
   createdAt       DateTime?     @default(now()) @db.Timestamp
   updatedAt       DateTime      @updatedAt @db.Timestamp
-  Fallback        EvolutionBot? @relation(fields: [botIdFallback], references: [id])
+  Fallback        WhatsVirtualiaBot? @relation(fields: [botIdFallback], references: [id])
   botIdFallback   String?       @db.VarChar(100)
   Instance        Instance      @relation(fields: [instanceId], references: [id], onDelete: Cascade)
   instanceId      String        @unique

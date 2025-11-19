@@ -1,13 +1,13 @@
 import { PrismaRepository } from '@api/repository/repository.service';
 import { WAMonitoringService } from '@api/services/monitor.service';
 import { Logger } from '@config/logger.config';
-import { EvolutionBot, IntegrationSession } from '@prisma/client';
+import { WhatsVirtualiaBot, IntegrationSession } from '@prisma/client';
 
 import { BaseChatbotController } from '../../base-chatbot.controller';
 import { WhatsVirtualiaBotDto } from '../dto/whatsVirtualiaBot.dto';
 import { WhatsVirtualiaBotService } from '../services/whatsVirtualiaBot.service';
 
-export class WhatsVirtualiaBotController extends BaseChatbotController<EvolutionBot, WhatsVirtualiaBotDto> {
+export class WhatsVirtualiaBotController extends BaseChatbotController<WhatsVirtualiaBot, WhatsVirtualiaBotDto> {
   constructor(
     private readonly whatsVirtualiaBotService: WhatsVirtualiaBotService,
     prismaRepository: PrismaRepository,
@@ -15,8 +15,8 @@ export class WhatsVirtualiaBotController extends BaseChatbotController<Evolution
   ) {
     super(prismaRepository, waMonitor);
 
-    this.botRepository = this.prismaRepository.evolutionBot;
-    this.settingsRepository = this.prismaRepository.evolutionBotSetting;
+    this.botRepository = this.prismaRepository.whatsVirtualiaBot;
+    this.settingsRepository = this.prismaRepository.whatsVirtualiaBotSetting;
     this.sessionRepository = this.prismaRepository.integrationSession;
   }
 
@@ -84,7 +84,7 @@ export class WhatsVirtualiaBotController extends BaseChatbotController<Evolution
   protected async processBot(
     instance: any,
     remoteJid: string,
-    bot: EvolutionBot,
+    bot: WhatsVirtualiaBot,
     session: IntegrationSession,
     settings: any,
     content: string,
